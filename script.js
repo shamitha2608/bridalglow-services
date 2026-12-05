@@ -1,57 +1,79 @@
-// ================= 1. DATA =================
-// Each artist is an OBJECT { key: value }. All artists together form an ARRAY [ ].
+
 const artists = [
   { id: 1, name: "Priya Makeup Studio", category: "Makeup", location: "Chennai", rating: 4.9, price: 15000, experience: "8 years",
-    image: "https://picsum.photos/seed/priya/400/300",
+    phone: "+91 90000 10001", email: "priya@bridalglow.in", availableDays: ["Mon", "Wed", "Fri", "Sat", "Sun"], duration: "3–4 hours per look",
+    image: "images/priya.jpg", portfolio: ["images/priya1.jpg", "images/priya2.jpg"],
     description: "Professional bridal makeup artist known for natural, long-lasting HD looks.",
-    packages: ["Basic Bridal - ₹15,000", "HD Bridal - ₹22,000", "Airbrush Bridal - ₹30,000"],
-    portfolio: ["https://picsum.photos/seed/priya1/400/300", "https://picsum.photos/seed/priya2/400/300"] },
+    packages: ["Basic Bridal - ₹15,000", "HD Bridal - ₹22,000", "Airbrush Bridal - ₹30,000"] },
 
-  { id: 2, name: "Mehndi Magic by Anjali", category: "Mehndi", location: "Delhi", rating: 4.8, price: 3000, experience: "6 years",
-    image: "https://picsum.photos/seed/anjali/400/300",
+  { id: 2, name: "Blush & Bloom by Nisha", category: "Makeup", location: "Mumbai", rating: 4.7, price: 12000, experience: "5 years",
+    phone: "+91 90000 10002", email: "nisha@bridalglow.in", availableDays: ["Tue", "Thu", "Sat", "Sun"], duration: "2–3 hours per look",
+    image: "images/nisha.jpg", portfolio: ["images/nisha1.jpg", "images/nisha2.jpg"],
+    description: "Soft glam and party makeup for brides and bridesmaids.",
+    packages: ["Party Makeup - ₹12,000", "Bridal Makeup - ₹20,000"] },
+
+  { id: 3, name: "Mehndi Magic by Anjali", category: "Mehndi", location: "Delhi", rating: 4.8, price: 3000, experience: "6 years",
+    phone: "+91 90000 10003", email: "anjali@bridalglow.in", availableDays: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], duration: "2–6 hours",
+    image: "images/anjali.jpg", portfolio: ["images/anjali1.jpg", "images/anjali2.jpg"],
     description: "Expert in intricate bridal and Arabic mehndi designs.",
-    packages: ["Hands only - ₹3,000", "Hands + Feet - ₹6,000", "Full Bridal - ₹12,000"],
-    portfolio: ["https://picsum.photos/seed/anjali1/400/300", "https://picsum.photos/seed/anjali2/400/300"] },
+    packages: ["Hands only - ₹3,000", "Hands + Feet - ₹6,000", "Full Bridal - ₹12,000"] },
 
-  { id: 3, name: "Candid Moments by Arjun", category: "Photography", location: "Bangalore", rating: 4.7, price: 40000, experience: "10 years",
-    image: "https://picsum.photos/seed/arjun/400/300",
-    description: "Candid wedding photography and cinematic videos.",
-    packages: ["Pre-wedding Shoot - ₹40,000", "Wedding Day - ₹75,000", "Full Package - ₹1,20,000"],
-    portfolio: ["https://picsum.photos/seed/arjun1/400/300", "https://picsum.photos/seed/arjun2/400/300"] },
-
-  { id: 4, name: "Royal Drapes by Meera", category: "Bridal Wear", location: "Mumbai", rating: 4.6, price: 8000, experience: "5 years",
-    image: "https://picsum.photos/seed/meera/400/300",
-    description: "Saree draping and lehenga styling for every tradition.",
-    packages: ["Draping - ₹8,000", "Draping + Accessories - ₹14,000"],
-    portfolio: ["https://picsum.photos/seed/meera1/400/300", "https://picsum.photos/seed/meera2/400/300"] },
-
-  { id: 5, name: "Glam Hair by Kavya", category: "Hair Styling", location: "Chennai", rating: 4.5, price: 5000, experience: "4 years",
-    image: "https://picsum.photos/seed/kavya/400/300",
-    description: "Bridal buns, braids and floral hairstyles.",
-    packages: ["Simple Bun - ₹5,000", "Bridal Braid with Flowers - ₹9,000"],
-    portfolio: ["https://picsum.photos/seed/kavya1/400/300", "https://picsum.photos/seed/kavya2/400/300"] },
-
-  { id: 6, name: "Glow Skin Clinic", category: "Skincare", location: "Bangalore", rating: 4.8, price: 4000, experience: "7 years",
-    image: "https://picsum.photos/seed/glow/400/300",
-    description: "Pre-bridal facials and glow treatments.",
-    packages: ["Single Facial - ₹4,000", "1-Month Glow Plan - ₹18,000"],
-    portfolio: ["https://picsum.photos/seed/glow1/400/300", "https://picsum.photos/seed/glow2/400/300"] },
-
-  { id: 7, name: "Henna Hues by Fatima", category: "Mehndi", location: "Chennai", rating: 4.9, price: 2500, experience: "9 years",
-    image: "https://picsum.photos/seed/fatima/400/300",
+  { id: 4, name: "Henna Hues by Fatima", category: "Mehndi", location: "Chennai", rating: 4.9, price: 2500, experience: "9 years",
+    phone: "+91 90000 10004", email: "fatima@bridalglow.in", availableDays: ["Wed", "Thu", "Fri", "Sat", "Sun"], duration: "2–5 hours",
+    image: "images/fatima.jpg", portfolio: ["images/fatima1.jpg", "images/fatima2.jpg"],
     description: "Glitter and Indo-Arabic bridal mehndi specialist.",
-    packages: ["Hands only - ₹2,500", "Full Bridal - ₹10,000"],
-    portfolio: ["https://picsum.photos/seed/fatima1/400/300", "https://picsum.photos/seed/fatima2/400/300"] },
+    packages: ["Hands only - ₹2,500", "Full Bridal - ₹10,000"] },
 
-  { id: 8, name: "Lens & Love Studio", category: "Photography", location: "Mumbai", rating: 4.6, price: 35000, experience: "6 years",
-    image: "https://picsum.photos/seed/lens/400/300",
+  { id: 5, name: "Candid Moments by Arjun", category: "Photography", location: "Bangalore", rating: 4.7, price: 40000, experience: "10 years",
+    phone: "+91 90000 10005", email: "arjun@bridalglow.in", availableDays: ["Fri", "Sat", "Sun"], duration: "Full day coverage",
+    image: "images/arjun.jpg", portfolio: ["images/arjun1.jpg", "images/arjun2.jpg"],
+    description: "Candid wedding photography and cinematic videos.",
+    packages: ["Pre-wedding Shoot - ₹40,000", "Wedding Day - ₹75,000", "Full Package - ₹1,20,000"] },
+
+  { id: 6, name: "Lens & Love Studio", category: "Photography", location: "Mumbai", rating: 4.6, price: 35000, experience: "6 years",
+    phone: "+91 90000 10006", email: "lens@bridalglow.in", availableDays: ["Thu", "Fri", "Sat", "Sun"], duration: "Full day coverage",
+    image: "images/lens.jpg", portfolio: ["images/lens1.jpg", "images/lens2.jpg"],
     description: "Traditional and candid photography with drone coverage.",
-    packages: ["Wedding Day - ₹35,000", "Wedding + Reception - ₹60,000"],
-    portfolio: ["https://picsum.photos/seed/lens1/400/300", "https://picsum.photos/seed/lens2/400/300"] }
+    packages: ["Wedding Day - ₹35,000", "Wedding + Reception - ₹60,000"] },
+
+  { id: 7, name: "Royal Drapes by Meera", category: "Bridal Wear", location: "Mumbai", rating: 4.6, price: 8000, experience: "5 years",
+    phone: "+91 90000 10007", email: "meera@bridalglow.in", availableDays: ["Mon", "Wed", "Fri", "Sat"], duration: "1–2 hours",
+    image: "images/meera.jpg", portfolio: ["images/meera1.jpg", "images/meera2.jpg"],
+    description: "Saree draping and lehenga styling for every tradition.",
+    packages: ["Draping - ₹8,000", "Draping + Accessories - ₹14,000"] },
+
+  { id: 8, name: "Silk Stories by Lakshmi", category: "Bridal Wear", location: "Chennai", rating: 4.8, price: 10000, experience: "12 years",
+    phone: "+91 90000 10008", email: "lakshmi@bridalglow.in", availableDays: ["Tue", "Thu", "Sat", "Sun"], duration: "1–2 hours",
+    image: "images/lakshmi.jpg", portfolio: ["images/lakshmi1.jpg", "images/lakshmi2.jpg"],
+    description: "Kanjeevaram silk saree draping and temple jewellery styling.",
+    packages: ["Saree Draping - ₹10,000", "Draping + Jewellery - ₹18,000"] },
+
+  { id: 9, name: "Glam Hair by Kavya", category: "Hair Styling", location: "Chennai", rating: 4.5, price: 5000, experience: "4 years",
+    phone: "+91 90000 10009", email: "kavya@bridalglow.in", availableDays: ["Mon", "Tue", "Fri", "Sat", "Sun"], duration: "1–2 hours",
+    image: "images/kavya.jpg", portfolio: ["images/kavya1.jpg", "images/kavya2.jpg"],
+    description: "Bridal buns, braids and floral hairstyles.",
+    packages: ["Simple Bun - ₹5,000", "Bridal Braid with Flowers - ₹9,000"] },
+
+  { id: 10, name: "Tresses by Riya", category: "Hair Styling", location: "Delhi", rating: 4.6, price: 4500, experience: "3 years",
+    phone: "+91 90000 10010", email: "riya@bridalglow.in", availableDays: ["Wed", "Thu", "Sat", "Sun"], duration: "1–2 hours",
+    image: "images/riya.jpg", portfolio: ["images/riya1.jpg", "images/riya2.jpg"],
+    description: "Modern bridal hairstyles, curls and hair accessories.",
+    packages: ["Curls & Waves - ₹4,500", "Bridal Updo - ₹8,000"] },
+
+  { id: 11, name: "Glow Skin Clinic", category: "Skincare", location: "Bangalore", rating: 4.8, price: 4000, experience: "7 years",
+    phone: "+91 90000 10011", email: "glow@bridalglow.in", availableDays: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], duration: "1 hour per session",
+    image: "images/glow.jpg", portfolio: ["images/glow1.jpg", "images/glow2.jpg"],
+    description: "Pre-bridal facials and glow treatments.",
+    packages: ["Single Facial - ₹4,000", "1-Month Glow Plan - ₹18,000"] },
+
+  { id: 12, name: "Radiance Bridal Spa", category: "Skincare", location: "Chennai", rating: 4.7, price: 3500, experience: "6 years",
+    phone: "+91 90000 10012", email: "radiance@bridalglow.in", availableDays: ["Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], duration: "1–2 hours per session",
+    image: "images/radiance.jpg", portfolio: ["images/radiance1.jpg", "images/radiance2.jpg"],
+    description: "Relaxing pre-bridal spa, body polishing and skin care.",
+    packages: ["Facial + Cleanup - ₹3,500", "Full Pre-Bridal Spa - ₹15,000"] }
 ];
 
-// localStorage = the browser's small notebook. Data stays even after refresh.
-// JSON.parse turns saved text back into an array. "||" means: if nothing is saved, use the default.
+
 let reviews = JSON.parse(localStorage.getItem("reviews")) || [
   { artistId: 1, user: "Divya", rating: 5, comment: "Looked stunning! Makeup lasted all day." },
   { artistId: 2, user: "Sneha", rating: 5, comment: "Beautiful, detailed mehndi. Dark colour came out!" },
