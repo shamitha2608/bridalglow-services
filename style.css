@@ -1,0 +1,109 @@
+/* Our theme colors, saved as variables */
+:root {
+  --pink: #E85D7A;
+  --lavender: #B8A9D4;
+  --gold: #D4AF37;
+  --soft: #FFF5F8;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  color: #444;
+}
+
+h1, h2, h5, .navbar-brand {
+  font-family: 'Playfair Display', serif;
+}
+
+/* Navbar */
+.navbar {
+  background: white;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+.navbar-brand {
+  color: var(--pink) !important;
+  font-size: 1.6rem;
+}
+.nav-link:hover {
+  color: var(--pink) !important;
+}
+
+/* Pink button */
+.btn-pink {
+  background: var(--pink);
+  color: white;
+  border-radius: 30px;
+  padding: 8px 24px;
+}
+.btn-pink:hover {
+  background: #d14866;
+  color: white;
+}
+
+/* Hero banner */
+.hero {
+  background: linear-gradient(135deg, var(--pink), var(--lavender));
+  color: white;
+  padding: 120px 0;
+}
+.hero h1 {
+  font-size: 3rem;
+}
+.hero p {
+  font-size: 1.2rem;
+  margin: 20px 0 30px;
+}
+.hero .btn-pink {
+  background: white;
+  color: var(--pink);
+}
+
+/* Section headings with gold line */
+.section-title {
+  text-align: center;
+  color: var(--pink);
+  margin-bottom: 40px;
+}
+.section-title::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: var(--gold);
+  margin: 10px auto 0;
+}
+
+/* Service cards */
+.service-card {
+  background: white;
+  border-radius: 16px;
+  padding: 30px 15px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(232, 93, 122, 0.15);
+  transition: transform 0.3s;
+  height: 100%;
+}
+.service-card:hover {
+  transform: translateY(-8px);
+}
+.service-card .icon {
+  font-size: 2.5rem;
+}
+
+.bg-soft {
+  background: var(--soft);
+}
+
+footer {
+  background: var(--lavender);
+  color: white;
+  text-align: center;
+  padding: 20px 0;
+}
+
+/* Phones: smaller heading */
+@media (max-width: 576px) {
+  .hero h1 {
+    font-size: 2rem;
+  }
+}
