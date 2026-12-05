@@ -1,0 +1,329 @@
+// ================= 1. DATA =================
+// Each artist is an OBJECT { key: value }. All artists together form an ARRAY [ ].
+const artists = [
+  { id: 1, name: "Priya Makeup Studio", category: "Makeup", location: "Chennai", rating: 4.9, price: 15000, experience: "8 years",
+    image: "https://picsum.photos/seed/priya/400/300",
+    description: "Professional bridal makeup artist known for natural, long-lasting HD looks.",
+    packages: ["Basic Bridal - ₹15,000", "HD Bridal - ₹22,000", "Airbrush Bridal - ₹30,000"],
+    portfolio: ["https://picsum.photos/seed/priya1/400/300", "https://picsum.photos/seed/priya2/400/300"] },
+
+  { id: 2, name: "Mehndi Magic by Anjali", category: "Mehndi", location: "Delhi", rating: 4.8, price: 3000, experience: "6 years",
+    image: "https://picsum.photos/seed/anjali/400/300",
+    description: "Expert in intricate bridal and Arabic mehndi designs.",
+    packages: ["Hands only - ₹3,000", "Hands + Feet - ₹6,000", "Full Bridal - ₹12,000"],
+    portfolio: ["https://picsum.photos/seed/anjali1/400/300", "https://picsum.photos/seed/anjali2/400/300"] },
+
+  { id: 3, name: "Candid Moments by Arjun", category: "Photography", location: "Bangalore", rating: 4.7, price: 40000, experience: "10 years",
+    image: "https://picsum.photos/seed/arjun/400/300",
+    description: "Candid wedding photography and cinematic videos.",
+    packages: ["Pre-wedding Shoot - ₹40,000", "Wedding Day - ₹75,000", "Full Package - ₹1,20,000"],
+    portfolio: ["https://picsum.photos/seed/arjun1/400/300", "https://picsum.photos/seed/arjun2/400/300"] },
+
+  { id: 4, name: "Royal Drapes by Meera", category: "Bridal Wear", location: "Mumbai", rating: 4.6, price: 8000, experience: "5 years",
+    image: "https://picsum.photos/seed/meera/400/300",
+    description: "Saree draping and lehenga styling for every tradition.",
+    packages: ["Draping - ₹8,000", "Draping + Accessories - ₹14,000"],
+    portfolio: ["https://picsum.photos/seed/meera1/400/300", "https://picsum.photos/seed/meera2/400/300"] },
+
+  { id: 5, name: "Glam Hair by Kavya", category: "Hair Styling", location: "Chennai", rating: 4.5, price: 5000, experience: "4 years",
+    image: "https://picsum.photos/seed/kavya/400/300",
+    description: "Bridal buns, braids and floral hairstyles.",
+    packages: ["Simple Bun - ₹5,000", "Bridal Braid with Flowers - ₹9,000"],
+    portfolio: ["https://picsum.photos/seed/kavya1/400/300", "https://picsum.photos/seed/kavya2/400/300"] },
+
+  { id: 6, name: "Glow Skin Clinic", category: "Skincare", location: "Bangalore", rating: 4.8, price: 4000, experience: "7 years",
+    image: "https://picsum.photos/seed/glow/400/300",
+    description: "Pre-bridal facials and glow treatments.",
+    packages: ["Single Facial - ₹4,000", "1-Month Glow Plan - ₹18,000"],
+    portfolio: ["https://picsum.photos/seed/glow1/400/300", "https://picsum.photos/seed/glow2/400/300"] },
+
+  { id: 7, name: "Henna Hues by Fatima", category: "Mehndi", location: "Chennai", rating: 4.9, price: 2500, experience: "9 years",
+    image: "https://picsum.photos/seed/fatima/400/300",
+    description: "Glitter and Indo-Arabic bridal mehndi specialist.",
+    packages: ["Hands only - ₹2,500", "Full Bridal - ₹10,000"],
+    portfolio: ["https://picsum.photos/seed/fatima1/400/300", "https://picsum.photos/seed/fatima2/400/300"] },
+
+  { id: 8, name: "Lens & Love Studio", category: "Photography", location: "Mumbai", rating: 4.6, price: 35000, experience: "6 years",
+    image: "https://picsum.photos/seed/lens/400/300",
+    description: "Traditional and candid photography with drone coverage.",
+    packages: ["Wedding Day - ₹35,000", "Wedding + Reception - ₹60,000"],
+    portfolio: ["https://picsum.photos/seed/lens1/400/300", "https://picsum.photos/seed/lens2/400/300"] }
+];
+
+// localStorage = the browser's small notebook. Data stays even after refresh.
+// JSON.parse turns saved text back into an array. "||" means: if nothing is saved, use the default.
+let reviews = JSON.parse(localStorage.getItem("reviews")) || [
+  { artistId: 1, user: "Divya", rating: 5, comment: "Looked stunning! Makeup lasted all day." },
+  { artistId: 2, user: "Sneha", rating: 5, comment: "Beautiful, detailed mehndi. Dark colour came out!" },
+  { artistId: 3, user: "Ramya", rating: 4, comment: "Lovely candid shots, delivered on time." }
+];
+let bookings = JSON.parse(localStorage.getItem("bookings")) || [];
+let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+let currentUser = JSON.parse(localStorage.getItem("user")) || null;
+
+// Connect JavaScript to the two Bootstrap popups
+const artistModal = new bootstrap.Modal(document.getElementById("artistModal"));
+const loginModal = new bootstrap.Modal(document.getElementById("loginModal"));
+
+// Save everything into localStorage (JSON.stringify turns arrays into text)
+function saveData() {
+  localStorage.setItem("bookings", JSON.stringify(bookings));
+  localStorage.setItem("reviews", JSON.stringify(reviews));
+  localStorage.setItem("favorites", JSON.stringify(favorites));
+}
+// ================= 2. ARTIST CARDS =================
+function renderArtists(list) {
+  const container = document.getElementById("artist-list");
+
+  if (list.length === 0) {
+    container.innerHTML = `<p class="text-center">No artists match your filters 😔</p>`;
+    return;
+  }
+
+  // .map() turns each artist into a piece of HTML. .join("") glues them together.
+  // `backticks` let us insert values with ${ }
+  container.innerHTML = list.map(a => `
+    <div class="col-12 col-sm-6 col-lg-4">
+      <div class="artist-card">
+        <img src="${a.image}" alt="${a.name}">
+        <button class="fav-btn" onclick="toggleFavorite(${a.id})">${favorites.includes(a.id) ? "❤️" : "🤍"}</button>
+        <div class="p-3">
+          <span class="badge-cat">${a.category}</span>
+          <h5 class="mt-2">${a.name}</h5>
+          <p class="mb-1">📍 ${a.location} · ⭐ ${a.rating} · ${a.experience}</p>
+          <p class="price">From ₹${a.price.toLocaleString("en-IN")}</p>
+          <button class="btn btn-pink w-100" onclick="openArtist(${a.id})">View &amp; Book</button>
+        </div>
+      </div>
+    </div>
+  `).join("");
+}
+
+// ================= 3. FILTERS =================
+function applyFilters() {
+  const category = document.getElementById("filter-category").value;
+  const loc = document.getElementById("filter-location").value;
+  const maxPrice = Number(document.getElementById("filter-price").value);
+  const minRating = Number(document.getElementById("filter-rating").value);
+
+  // .filter() keeps only the artists where ALL conditions are true (&& means AND)
+  const result = artists.filter(a =>
+    (category === "All" || a.category === category) &&
+    (loc === "All" || a.location === loc) &&
+    a.price <= maxPrice &&
+    a.rating >= minRating
+  );
+  renderArtists(result);
+}
+
+// Run applyFilters whenever any dropdown changes
+["filter-category", "filter-location", "filter-price", "filter-rating"].forEach(id =>
+  document.getElementById(id).addEventListener("change", applyFilters)
+);
+
+// ================= 4. FAVORITES =================
+function toggleFavorite(id) {
+  if (favorites.includes(id)) {
+    favorites = favorites.filter(f => f !== id);   // remove it
+  } else {
+    favorites.push(id);                            // add it
+  }
+  saveData();
+  applyFilters();
+  renderDashboard();
+}
+// ================= 5. ARTIST DETAIL POPUP =================
+function openArtist(id) {
+  const a = artists.find(x => x.id === id);                 // find ONE artist by id
+  const artistReviews = reviews.filter(r => r.artistId === id);
+  const today = new Date().toISOString().split("T")[0];     // so users can't pick past dates
+
+  document.getElementById("modal-name").textContent = a.name;
+  document.getElementById("modal-body").innerHTML = `
+    <img src="${a.image}" class="img-fluid rounded mb-3" alt="${a.name}">
+    <p><strong>${a.category}</strong> · 📍 ${a.location} · ⭐ ${a.rating} · ${a.experience} experience</p>
+    <p>${a.description}</p>
+
+    <h6>Portfolio</h6>
+    <div class="row g-2 mb-3">
+      ${a.portfolio.map(img => `<div class="col-6"><img src="${img}" class="img-fluid rounded" alt="Work sample"></div>`).join("")}
+    </div>
+
+    <h6>Book an Appointment</h6>
+    <form id="booking-form" class="mb-4">
+      <select id="book-package" class="form-select mb-2">
+        ${a.packages.map(p => `<option>${p}</option>`).join("")}
+      </select>
+      <input type="date" id="book-date" class="form-control mb-2" min="${today}" required>
+      <input type="time" id="book-time" class="form-control mb-2" required>
+      <button type="submit" class="btn btn-pink w-100">Confirm Booking</button>
+    </form>
+
+    <h6>Reviews (${artistReviews.length})</h6>
+    ${artistReviews.map(r => `
+      <div class="review-box">
+        <strong>${r.user}</strong> ${"⭐".repeat(r.rating)}
+        <p class="mb-0">${r.comment}</p>
+      </div>`).join("") || "<p>No reviews yet.</p>"}
+
+    <form id="review-form" class="mt-3">
+      <select id="review-rating" class="form-select mb-2">
+        <option value="5">⭐⭐⭐⭐⭐</option>
+        <option value="4">⭐⭐⭐⭐</option>
+        <option value="3">⭐⭐⭐</option>
+        <option value="2">⭐⭐</option>
+        <option value="1">⭐</option>
+      </select>
+      <textarea id="review-text" class="form-control mb-2" placeholder="Write your review" required></textarea>
+      <button type="submit" class="btn btn-outline-secondary w-100">Post Review</button>
+    </form>
+  `;
+
+  // e.preventDefault() stops the form from reloading the page
+  document.getElementById("booking-form").addEventListener("submit", e => { e.preventDefault(); bookArtist(a); });
+  document.getElementById("review-form").addEventListener("submit", e => { e.preventDefault(); addReview(a); });
+
+  artistModal.show();
+}
+
+// ================= 6. BOOKING =================
+function bookArtist(a) {
+  if (!currentUser) {
+    alert("Please login first (top-right Login button) to book!");
+    return;
+  }
+  const booking = {
+    id: Date.now(),   // current time in milliseconds = a unique id
+    artistId: a.id,
+    artistName: a.name,
+    package: document.getElementById("book-package").value,
+    date: document.getElementById("book-date").value,
+    time: document.getElementById("book-time").value,
+    status: "Confirmed"
+  };
+  bookings.push(booking);
+  saveData();
+  renderDashboard();
+  artistModal.hide();
+  alert(`🎉 Booking confirmed with ${a.name} on ${booking.date} at ${booking.time}!`);
+}
+
+function cancelBooking(id) {
+  bookings = bookings.filter(b => b.id !== id);
+  saveData();
+  renderDashboard();
+}
+
+// ================= 7. REVIEWS =================
+function addReview(a) {
+  reviews.push({
+    artistId: a.id,
+    user: currentUser ? currentUser.name : "Guest",
+    rating: Number(document.getElementById("review-rating").value),
+    comment: document.getElementById("review-text").value
+  });
+  saveData();
+  renderReviews();
+  openArtist(a.id);   // reopen to show the new review
+}
+
+function renderReviews() {
+  // .slice(-6) = last 6 reviews, .reverse() = newest first
+  document.getElementById("review-list").innerHTML = reviews.slice(-6).reverse().map(r => {
+    const a = artists.find(x => x.id === r.artistId);
+    return `
+      <div class="col-md-4">
+        <div class="review-box h-100">
+          <p>"${r.comment}"</p>
+          <strong>— ${r.user}</strong> ${"⭐".repeat(r.rating)}
+          <p class="small text-muted mb-0">for ${a.name}</p>
+        </div>
+      </div>`;
+  }).join("");
+}
+// ================= 8. PORTFOLIO GALLERY =================
+function renderPortfolio() {
+  // collect every portfolio image from every artist into one list
+  const allWork = artists.flatMap(a => a.portfolio.map(img => ({ img: img, name: a.name })));
+  document.getElementById("portfolio-list").innerHTML = allWork.map(w => `
+    <div class="col-6 col-md-3">
+      <div class="portfolio-item">
+        <img src="${w.img}" alt="Work by ${w.name}">
+        <div class="overlay">${w.name}</div>
+      </div>
+    </div>`).join("");
+}
+
+// ================= 9. LOGIN (simulated) =================
+function openLogin() {
+  if (currentUser) {
+    window.location.hash = "#dashboard";   // already logged in: go to dashboard
+    return;
+  }
+  loginModal.show();
+}
+
+document.getElementById("login-form").addEventListener("submit", e => {
+  e.preventDefault();
+  currentUser = {
+    name: document.getElementById("login-name").value,
+    email: document.getElementById("login-email").value
+  };
+  localStorage.setItem("user", JSON.stringify(currentUser));
+  loginModal.hide();
+  updateLoginButton();
+  renderDashboard();
+});
+
+function updateLoginButton() {
+  document.getElementById("login-btn").textContent = currentUser ? `Hi, ${currentUser.name}` : "Login";
+}
+
+function logout() {
+  currentUser = null;
+  localStorage.removeItem("user");
+  updateLoginButton();
+  renderDashboard();
+}
+
+// ================= 10. DASHBOARD =================
+function renderDashboard() {
+  const box = document.getElementById("booking-list");
+  if (!currentUser) {
+    box.innerHTML = `<p class="text-center">Please login to see your bookings.</p>`;
+    return;
+  }
+  const favArtists = artists.filter(a => favorites.includes(a.id));
+
+  box.innerHTML = `
+    <h5>Welcome, ${currentUser.name} 👋</h5>
+    <p class="text-muted">${currentUser.email}</p>
+
+    <h6 class="mt-4">My Bookings (${bookings.length})</h6>
+    ${bookings.length === 0 ? "<p>No bookings yet.</p>" : bookings.map(b => `
+      <div class="booking-item">
+        <div><strong>${b.artistName}</strong><br>${b.package}<br>📅 ${b.date} at ${b.time}</div>
+        <div>
+          <span class="badge bg-success">${b.status}</span>
+          <button class="btn btn-sm btn-outline-danger ms-2" onclick="cancelBooking(${b.id})">Cancel</button>
+        </div>
+      </div>`).join("")}
+
+    <h6 class="mt-4">My Favorites ❤️</h6>
+    ${favArtists.length === 0 ? "<p>No favorites yet.</p>" : favArtists.map(a => `<span class="badge-cat me-2">${a.name}</span>`).join("")}
+
+    <div class="mt-4"><button class="btn btn-outline-secondary" onclick="logout()">Logout</button></div>
+  `;
+}
+
+// ================= 11. DARK MODE =================
+function toggleDark() {
+  document.body.classList.toggle("dark");   // adds "dark" class if missing, removes if present
+}
+
+// ================= 12. START: draw everything when page loads =================
+renderArtists(artists);
+renderPortfolio();
+renderReviews();
+renderDashboard();
+updateLoginButton();
