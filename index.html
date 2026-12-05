@@ -56,7 +56,12 @@
       <div class="row g-4">
 
         <div class="col-6 col-md-4">
-          <div class="service-card">
+          <div class="service-card" onclick="showCategory('Makeup')">
+           <div class="service-card" onclick="showCategory('Mehndi')">
+            <div class="service-card" onclick="showCategory('Photography')">
+                <div class="service-card" onclick="showCategory('Bridal Wear')">
+                    <div class="service-card" onclick="showCategory('Hair Styling')">
+                        <div class="service-card" onclick="showCategory('Skincare')">
             <div class="icon">💄</div>
             <h5>Makeup</h5>
             <p>Bridal, HD &amp; airbrush makeup</p>
@@ -207,6 +212,21 @@
             <input id="login-email" type="email" class="form-control mb-3" placeholder="Email" required>
             <button type="submit" class="btn btn-pink w-100">Continue</button>
           </form>
+        </div>
+      </div>
+    </div>
+  </div>
+    <!-- ===== IMAGE POPUP ===== -->
+  <div class="modal fade" id="imageModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-body p-0 position-relative">
+          <button type="button" class="btn-close btn-close-white position-absolute top-0 end-0 m-3" data-bs-dismiss="modal"></button>
+          <img id="big-image" src="" class="w-100 rounded-top" alt="Portfolio work">
+        </div>
+        <div class="modal-footer justify-content-between">
+          <span id="image-artist"></span>
+          <button id="image-view-btn" class="btn btn-pink">View Artist</button>
         </div>
       </div>
     </div>

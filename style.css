@@ -153,6 +153,8 @@ footer {
 }
 
 /* Portfolio */
+.portfolio-item { cursor: pointer; }
+.service-card { cursor: pointer; }
 .portfolio-item { position: relative; overflow: hidden; border-radius: 12px; }
 .portfolio-item img { width: 100%; height: 200px; object-fit: cover; transition: transform 0.4s; }
 .portfolio-item:hover img { transform: scale(1.1); }

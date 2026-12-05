@@ -86,7 +86,7 @@ let currentUser = JSON.parse(localStorage.getItem("user")) || null;
 // Connect JavaScript to the two Bootstrap popups
 const artistModal = new bootstrap.Modal(document.getElementById("artistModal"));
 const loginModal = new bootstrap.Modal(document.getElementById("loginModal"));
-
+const imageModal = new bootstrap.Modal(document.getElementById("imageModal"));
 // Save everything into localStorage (JSON.stringify turns arrays into text)
 function saveData() {
   localStorage.setItem("bookings", JSON.stringify(bookings));
@@ -265,15 +265,29 @@ function renderReviews() {
 }
 // ================= 8. PORTFOLIO GALLERY =================
 function renderPortfolio() {
-  // collect every portfolio image from every artist into one list
-  const allWork = artists.flatMap(a => a.portfolio.map(img => ({ img: img, name: a.name })));
+  // keep the artist's id with each photo, so we know whose work it is
+  const allWork = artists.flatMap(a => a.portfolio.map(img => ({ img: img, name: a.name, id: a.id })));
   document.getElementById("portfolio-list").innerHTML = allWork.map(w => `
     <div class="col-6 col-md-3">
-      <div class="portfolio-item">
+      <div class="portfolio-item" onclick="openImage('${w.img}', ${w.id})">
         <img src="${w.img}" alt="Work by ${w.name}">
         <div class="overlay">${w.name}</div>
       </div>
     </div>`).join("");
+}
+
+// Show the big photo, with a button to open that artist
+function openImage(img, id) {
+  const a = artists.find(x => x.id === id);
+  document.getElementById("big-image").src = img;
+  document.getElementById("image-artist").textContent = `${a.name} · ${a.category}`;
+
+  document.getElementById("image-view-btn").onclick = () => {
+    // wait until the image popup is fully closed, then open the artist popup
+    document.getElementById("imageModal").addEventListener("hidden.bs.modal", () => openArtist(id), { once: true });
+    imageModal.hide();
+  };
+  imageModal.show();
 }
 
 // ================= 9. LOGIN (simulated) =================
@@ -342,7 +356,12 @@ function renderDashboard() {
 function toggleDark() {
   document.body.classList.toggle("dark");   // adds "dark" class if missing, removes if present
 }
-
+// Clicking a service card: set the category filter and scroll to artists
+function showCategory(cat) {
+  document.getElementById("filter-category").value = cat;
+  applyFilters();
+  document.getElementById("artists").scrollIntoView({ behavior: "smooth" });
+}
 // ================= 12. START: draw everything when page loads =================
 renderArtists(artists);
 renderPortfolio();
