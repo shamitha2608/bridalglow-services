@@ -89,7 +89,20 @@ h1, h2, h5, .navbar-brand {
   transform: translateY(-8px);
 }
 .service-card .icon {
-  font-size: 2.5rem;
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 15px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--pink), var(--lavender));
+  color: white;
+  font-size: 1.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s;
+}
+.service-card:hover .icon {
+  transform: rotate(10deg) scale(1.1);
 }
 
 .bg-soft {
