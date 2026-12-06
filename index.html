@@ -48,7 +48,6 @@
       <a href="#artists" class="btn btn-pink btn-lg">Find Your Artist</a>
     </div>
   </section>
-
   <!-- ===== SERVICES ===== -->
   <section id="services" class="py-5">
     <div class="container">
@@ -57,11 +56,6 @@
 
         <div class="col-6 col-md-4">
           <div class="service-card" onclick="showCategory('Makeup')">
-           <div class="service-card" onclick="showCategory('Mehndi')">
-            <div class="service-card" onclick="showCategory('Photography')">
-                <div class="service-card" onclick="showCategory('Bridal Wear')">
-                    <div class="service-card" onclick="showCategory('Hair Styling')">
-                        <div class="service-card" onclick="showCategory('Skincare')">
             <div class="icon">💄</div>
             <h5>Makeup</h5>
             <p>Bridal, HD &amp; airbrush makeup</p>
@@ -69,7 +63,7 @@
         </div>
 
         <div class="col-6 col-md-4">
-          <div class="service-card">
+          <div class="service-card" onclick="showCategory('Mehndi')">
             <div class="icon">🎨</div>
             <h5>Mehndi</h5>
             <p>Bridal, Arabic &amp; glitter mehndi</p>
@@ -77,7 +71,7 @@
         </div>
 
         <div class="col-6 col-md-4">
-          <div class="service-card">
+          <div class="service-card" onclick="showCategory('Photography')">
             <div class="icon">📸</div>
             <h5>Photography</h5>
             <p>Pre-wedding, candid &amp; video</p>
@@ -85,7 +79,7 @@
         </div>
 
         <div class="col-6 col-md-4">
-          <div class="service-card">
+          <div class="service-card" onclick="showCategory('Bridal Wear')">
             <div class="icon">👗</div>
             <h5>Bridal Wear</h5>
             <p>Lehengas, sarees &amp; draping</p>
@@ -93,15 +87,15 @@
         </div>
 
         <div class="col-6 col-md-4">
-          <div class="service-card">
-            <div class="icon">💇‍♀️</div>
+          <div class="service-card" onclick="showCategory('Hair Styling')">
+            <div class="icon"></div>
             <h5>Hair Styling</h5>
             <p>Buns, braids &amp; accessories</p>
           </div>
         </div>
 
         <div class="col-6 col-md-4">
-          <div class="service-card">
+          <div class="service-card" onclick="showCategory('Skincare')">
             <div class="icon">✨</div>
             <h5>Skincare</h5>
             <p>Pre-bridal glow treatments</p>
@@ -111,6 +105,7 @@
       </div>
     </div>
   </section>
+
     <!-- ===== ARTISTS (filled by JavaScript tomorrow) ===== -->
   <section id="artists" class="py-5 bg-soft">
     <div class="container">
@@ -179,11 +174,10 @@
       <h2 class="section-title">My Dashboard</h2>
       <div id="booking-list"></div>
     </div>
-  </section>
-
-  
+</section>
   <footer>
-    <p>© 2026 BridalGlow · Made by Shamitha</p>
+    <p class="mb-1">📞 +91 90000 00000 · ✉️ hello@bridalglow.in · 📍 Chennai</p>
+    <p class="mb-0">© 2026 BridalGlow · Made by Shamitha</p>
   </footer>
   <!-- ===== ARTIST DETAIL POPUP ===== -->
   <div class="modal fade" id="artistModal" tabindex="-1">

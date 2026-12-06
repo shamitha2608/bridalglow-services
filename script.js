@@ -107,7 +107,7 @@ function renderArtists(list) {
   container.innerHTML = list.map(a => `
     <div class="col-12 col-sm-6 col-lg-4">
       <div class="artist-card">
-        <img src="${a.image}" alt="${a.name}">
+                <img src="${a.image}" alt="${a.name}" loading="lazy">
         <button class="fav-btn" onclick="toggleFavorite(${a.id})">${favorites.includes(a.id) ? "❤️" : "🤍"}</button>
         <div class="p-3">
           <span class="badge-cat">${a.category}</span>
@@ -154,17 +154,23 @@ function toggleFavorite(id) {
   applyFilters();
   renderDashboard();
 }
-// ================= 5. ARTIST DETAIL POPUP =================
 function openArtist(id) {
-  const a = artists.find(x => x.id === id);                 // find ONE artist by id
+  const a = artists.find(x => x.id === id);
   const artistReviews = reviews.filter(r => r.artistId === id);
-  const today = new Date().toISOString().split("T")[0];     // so users can't pick past dates
+  const today = new Date().toISOString().split("T")[0];
 
   document.getElementById("modal-name").textContent = a.name;
   document.getElementById("modal-body").innerHTML = `
     <img src="${a.image}" class="img-fluid rounded mb-3" alt="${a.name}">
     <p><strong>${a.category}</strong> · 📍 ${a.location} · ⭐ ${a.rating} · ${a.experience} experience</p>
     <p>${a.description}</p>
+
+    <div class="info-box mb-3">
+      <p class="mb-1">📞 <a href="tel:${a.phone}">${a.phone}</a></p>
+      <p class="mb-1">✉️ <a href="mailto:${a.email}">${a.email}</a></p>
+      <p class="mb-1">🗓️ Available: ${a.availableDays.join(", ")}</p>
+      <p class="mb-0">⏱️ Typical session: ${a.duration}</p>
+    </div>
 
     <h6>Portfolio</h6>
     <div class="row g-2 mb-3">
@@ -173,11 +179,26 @@ function openArtist(id) {
 
     <h6>Book an Appointment</h6>
     <form id="booking-form" class="mb-4">
+      <label class="form-label">Package</label>
       <select id="book-package" class="form-select mb-2">
         ${a.packages.map(p => `<option>${p}</option>`).join("")}
       </select>
+
+      <label class="form-label">Date</label>
       <input type="date" id="book-date" class="form-control mb-2" min="${today}" required>
+
+      <label class="form-label">Start time</label>
       <input type="time" id="book-time" class="form-control mb-2" required>
+
+      <label class="form-label">How long do you need them?</label>
+      <select id="book-duration" class="form-select mb-3">
+        <option>Single session</option>
+        <option>Half day (4 hrs)</option>
+        <option>Full day (8 hrs)</option>
+        <option>2 days (Engagement + Wedding)</option>
+        <option>3 days (Full wedding)</option>
+      </select>
+
       <button type="submit" class="btn btn-pink w-100">Confirm Booking</button>
     </form>
 
@@ -201,34 +222,51 @@ function openArtist(id) {
     </form>
   `;
 
-  // e.preventDefault() stops the form from reloading the page
   document.getElementById("booking-form").addEventListener("submit", e => { e.preventDefault(); bookArtist(a); });
   document.getElementById("review-form").addEventListener("submit", e => { e.preventDefault(); addReview(a); });
 
   artistModal.show();
 }
-
-// ================= 6. BOOKING =================
 function bookArtist(a) {
   if (!currentUser) {
     alert("Please login first (top-right Login button) to book!");
     return;
   }
+
+  const date = document.getElementById("book-date").value;
+
+  // Which weekday is the chosen date? (e.g. "Mon")
+  const dayName = new Date(date).toLocaleDateString("en-US", { weekday: "short" });
+
+  // Check 1: does the artist work on that day?
+  if (!a.availableDays.includes(dayName)) {
+    alert(`Sorry, ${a.name} is not available on ${dayName}. Available days: ${a.availableDays.join(", ")}`);
+    return;
+  }
+
+  // Check 2: is the artist already booked on that date?
+  if (bookings.some(b => b.artistId === a.id && b.date === date)) {
+    alert(`${a.name} is already booked on ${date}. Please choose another date.`);
+    return;
+  }
+
   const booking = {
-    id: Date.now(),   // current time in milliseconds = a unique id
+    id: Date.now(),
     artistId: a.id,
     artistName: a.name,
     package: document.getElementById("book-package").value,
-    date: document.getElementById("book-date").value,
+    date: date,
     time: document.getElementById("book-time").value,
+    duration: document.getElementById("book-duration").value,
     status: "Confirmed"
   };
   bookings.push(booking);
   saveData();
   renderDashboard();
   artistModal.hide();
-  alert(`🎉 Booking confirmed with ${a.name} on ${booking.date} at ${booking.time}!`);
+  alert(`🎉 Booking confirmed with ${a.name} on ${booking.date} at ${booking.time} (${booking.duration})!`);
 }
+
 
 function cancelBooking(id) {
   bookings = bookings.filter(b => b.id !== id);
@@ -270,7 +308,7 @@ function renderPortfolio() {
   document.getElementById("portfolio-list").innerHTML = allWork.map(w => `
     <div class="col-6 col-md-3">
       <div class="portfolio-item" onclick="openImage('${w.img}', ${w.id})">
-        <img src="${w.img}" alt="Work by ${w.name}">
+                <img src="${w.img}" alt="Work by ${w.name}" loading="lazy">
         <div class="overlay">${w.name}</div>
       </div>
     </div>`).join("");
@@ -338,7 +376,7 @@ function renderDashboard() {
     <h6 class="mt-4">My Bookings (${bookings.length})</h6>
     ${bookings.length === 0 ? "<p>No bookings yet.</p>" : bookings.map(b => `
       <div class="booking-item">
-        <div><strong>${b.artistName}</strong><br>${b.package}<br>📅 ${b.date} at ${b.time}</div>
+                <div><strong>${b.artistName}</strong><br>${b.package}<br>📅 ${b.date} at ${b.time}<br>⏱️ ${b.duration}</div>
         <div>
           <span class="badge bg-success">${b.status}</span>
           <button class="btn btn-sm btn-outline-danger ms-2" onclick="cancelBooking(${b.id})">Cancel</button>

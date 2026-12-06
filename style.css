@@ -1,4 +1,6 @@
-/* Our theme colors, saved as variables */
+html {
+  scroll-behavior: smooth;
+}
 :root {
   --pink: #E85D7A;
   --lavender: #B8A9D4;
@@ -182,8 +184,15 @@ footer {
   border-radius: 10px;
   margin-bottom: 10px;
 }
+.info-box {
+  background: var(--soft);
+  border-left: 4px solid var(--pink);
+  padding: 12px 15px;
+  border-radius: 8px;
+}
+.info-box a { color: var(--pink); text-decoration: none; }
+body.dark .info-box { background: #241f2b; }
 
-/* Dark mode */
 body.dark { background: #1e1b24; color: #eee; }
 body.dark .navbar,
 body.dark .service-card,
