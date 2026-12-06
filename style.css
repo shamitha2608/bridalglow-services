@@ -215,3 +215,11 @@ body.dark .modal-content { background: #2a2633; color: #eee; }
 body.dark .bg-soft,
 body.dark .booking-item { background: #241f2b; }
 body.dark .nav-link { color: #ddd; }
+/* Icons */
+.fa-star { color: var(--gold); }
+.fa-location-dot, .fa-calendar, .fa-clock, .fa-phone, .fa-envelope { color: var(--pink); }
+.fav-btn .fa-heart { color: var(--pink); }
+
+/* No results message */
+.no-results { color: #999; width: 100%; }
+.no-results i { font-size: 3.5rem; color: var(--lavender); }

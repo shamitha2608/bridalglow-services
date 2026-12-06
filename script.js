@@ -75,9 +75,18 @@ const artists = [
 
 
 let reviews = JSON.parse(localStorage.getItem("reviews")) || [
-  { artistId: 1, user: "Divya", rating: 5, comment: "Looked stunning! Makeup lasted all day." },
-  { artistId: 2, user: "Sneha", rating: 5, comment: "Beautiful, detailed mehndi. Dark colour came out!" },
-  { artistId: 3, user: "Ramya", rating: 4, comment: "Lovely candid shots, delivered on time." }
+  { artistId: 1,  user: "Divya",   rating: 5, comment: "My makeup lasted the whole day and looked flawless in photos!" },
+  { artistId: 2,  user: "Pooja",   rating: 4, comment: "Soft glam look was exactly what I wanted for my engagement." },
+  { artistId: 3,  user: "Sneha",   rating: 5, comment: "Beautiful, detailed mehndi. The colour came out really dark!" },
+  { artistId: 4,  user: "Aisha",   rating: 5, comment: "Loved the Indo-Arabic design, so neat and quick." },
+  { artistId: 5,  user: "Ramya",   rating: 4, comment: "Lovely candid shots, delivered on time." },
+  { artistId: 6,  user: "Karthik", rating: 5, comment: "The drone shots of our wedding were amazing." },
+  { artistId: 7,  user: "Nandini", rating: 5, comment: "My saree draping was perfect and stayed in place all day." },
+  { artistId: 8,  user: "Swathi",  rating: 5, comment: "Her Kanjeevaram draping and temple jewellery styling were stunning." },
+  { artistId: 9,  user: "Harini",  rating: 4, comment: "Bridal braid with flowers looked beautiful and lasted till night." },
+  { artistId: 10, user: "Meghna",  rating: 5, comment: "Perfect curls for my reception, very professional." },
+  { artistId: 11, user: "Ishita",  rating: 5, comment: "My skin was glowing by the wedding day after the 1-month plan." },
+  { artistId: 12, user: "Tanvi",   rating: 4, comment: "Very relaxing spa session and my skin felt so fresh." }
 ];
 let bookings = JSON.parse(localStorage.getItem("bookings")) || [];
 let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
@@ -98,7 +107,12 @@ function renderArtists(list) {
   const container = document.getElementById("artist-list");
 
   if (list.length === 0) {
-    container.innerHTML = `<p class="text-center">No artists match your filters 😔</p>`;
+    container.innerHTML = `
+  <div class="text-center py-5 no-results">
+    <i class="fa-regular fa-face-frown"></i>
+    <h5 class="mt-3">No artists found</h5>
+    <p>Try changing your filters.</p>
+  </div>`;
     return;
   }
 
@@ -108,11 +122,11 @@ function renderArtists(list) {
     <div class="col-12 col-sm-6 col-lg-4">
       <div class="artist-card">
                 <img src="${a.image}" alt="${a.name}" loading="lazy">
-        <button class="fav-btn" onclick="toggleFavorite(${a.id})">${favorites.includes(a.id) ? "❤️" : "🤍"}</button>
+        <button class="fav-btn" onclick="toggleFavorite(${a.id})">${favorites.includes(a.id) ? '<i class="fa-solid fa-heart"></i>' : '<i class="fa-regular fa-heart"></i>'}</button>
         <div class="p-3">
           <span class="badge-cat">${a.category}</span>
           <h5 class="mt-2">${a.name}</h5>
-          <p class="mb-1">📍 ${a.location} · ⭐ ${a.rating} · ${a.experience}</p>
+          <p class="mb-1"><i class="fa-solid fa-location-dot"></i> ${a.location} · <i class="fa-solid fa-star"></i> ${a.rating} · ${a.experience}</p>
           <p class="price">From ₹${a.price.toLocaleString("en-IN")}</p>
           <button class="btn btn-pink w-100" onclick="openArtist(${a.id})">View &amp; Book</button>
         </div>
@@ -162,14 +176,14 @@ function openArtist(id) {
   document.getElementById("modal-name").textContent = a.name;
   document.getElementById("modal-body").innerHTML = `
     <img src="${a.image}" class="img-fluid rounded mb-3" alt="${a.name}">
-    <p><strong>${a.category}</strong> · 📍 ${a.location} · ⭐ ${a.rating} · ${a.experience} experience</p>
+    <p><strong>${a.category}</strong> · <i class="fa-solid fa-location-dot"></i> ${a.location} · <i class="fa-solid fa-star"></i> ${a.rating} · ${a.experience} experience</p>
     <p>${a.description}</p>
 
     <div class="info-box mb-3">
-      <p class="mb-1">📞 <a href="tel:${a.phone}">${a.phone}</a></p>
-      <p class="mb-1">✉️ <a href="mailto:${a.email}">${a.email}</a></p>
-      <p class="mb-1">🗓️ Available: ${a.availableDays.join(", ")}</p>
-      <p class="mb-0">⏱️ Typical session: ${a.duration}</p>
+      <p class="mb-1"><i class="fa-solid fa-phone"></i> <a href="tel:${a.phone}">${a.phone}</a></p>
+<p class="mb-1"><i class="fa-solid fa-envelope"></i> <a href="mailto:${a.email}">${a.email}</a></p>
+<p class="mb-1"><i class="fa-regular fa-calendar"></i> Available: ${a.availableDays.join(", ")}</p>
+<p class="mb-0"><i class="fa-regular fa-clock"></i> Typical session: ${a.duration}</p>
     </div>
 
     <h6>Portfolio</h6>
@@ -264,7 +278,7 @@ function bookArtist(a) {
   saveData();
   renderDashboard();
   artistModal.hide();
-  alert(`🎉 Booking confirmed with ${a.name} on ${booking.date} at ${booking.time} (${booking.duration})!`);
+  alert(`Booking confirmed with ${a.name} on ${booking.date} at ${booking.time} (${booking.duration})!`);
 }
 
 
@@ -370,20 +384,20 @@ function renderDashboard() {
   const favArtists = artists.filter(a => favorites.includes(a.id));
 
   box.innerHTML = `
-    <h5>Welcome, ${currentUser.name} 👋</h5>
+    <h5>Welcome, ${currentUser.name}</h5>
     <p class="text-muted">${currentUser.email}</p>
 
     <h6 class="mt-4">My Bookings (${bookings.length})</h6>
     ${bookings.length === 0 ? "<p>No bookings yet.</p>" : bookings.map(b => `
       <div class="booking-item">
-                <div><strong>${b.artistName}</strong><br>${b.package}<br>📅 ${b.date} at ${b.time}<br>⏱️ ${b.duration}</div>
+                <div><strong>${b.artistName}</strong><br>${b.package}<br><i class="fa-regular fa-calendar"></i> ${b.date} at ${b.time}<br><i class="fa-regular fa-clock"></i> ${b.duration}</div>
         <div>
           <span class="badge bg-success">${b.status}</span>
           <button class="btn btn-sm btn-outline-danger ms-2" onclick="cancelBooking(${b.id})">Cancel</button>
         </div>
       </div>`).join("")}
 
-    <h6 class="mt-4">My Favorites ❤️</h6>
+    <h6 class="mt-4">My Favorites <i class="fa-solid fa-heart"></i></h6>
     ${favArtists.length === 0 ? "<p>No favorites yet.</p>" : favArtists.map(a => `<span class="badge-cat me-2">${a.name}</span>`).join("")}
 
     <div class="mt-4"><button class="btn btn-outline-secondary" onclick="logout()">Logout</button></div>
