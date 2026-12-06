@@ -30,8 +30,6 @@ BridalGlow is a frontend-only bridal services platform where brides can browse a
 ## How Data Is Stored
 No database is used. Artists, bookings and reviews are stored in JavaScript arrays. Bookings, reviews and favorites are saved in the browser's localStorage.
 
-## How to Run
-Open `index.html` in a browser, or use Live Server in VS Code.
 
 ## Project Structure
 - index.html - page structure
